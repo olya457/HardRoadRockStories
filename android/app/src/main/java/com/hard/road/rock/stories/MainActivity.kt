@@ -1,4 +1,4 @@
-package com.hardroadrockstories
+package com.hard.road.rock.stories
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
