@@ -2,7 +2,6 @@ import React, { useMemo, useRef, useState, useEffect } from 'react';
 import {
   View,
   Text,
-  Image,
   ImageBackground,
   TouchableOpacity,
   FlatList,
@@ -23,7 +22,6 @@ const CARD_STROKE = 'rgba(255, 200, 130, 0.35)';
 const BTN = '#EE9319';
 
 const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
-const IMG_TOP_EXTRA = 30;
 
 export default function OnboardingScreen({ navigation }: Props) {
   const listRef = useRef<FlatList>(null);
@@ -33,11 +31,11 @@ export default function OnboardingScreen({ navigation }: Props) {
     () => [
       {
         key: 's1',
+       
         title: 'Hello!',
         desc:
           'I am your rock guide to Northern Indiana. Together we will delve into the loudest legends, iconic places and the real atmosphere of Hard Rock land.',
         btn: 'Next',
-        img: require('../assets/onb1.png'),
       },
       {
         key: 's2',
@@ -45,7 +43,6 @@ export default function OnboardingScreen({ navigation }: Props) {
         desc:
           'Here you will find the most interesting points, photos, descriptions and travel coordinates. Each place has its own story, and I will show you where the real rock mood is born!',
         btn: 'Okay',
-        img: require('../assets/onb2.png'),
       },
       {
         key: 's3',
@@ -53,58 +50,31 @@ export default function OnboardingScreen({ navigation }: Props) {
         desc:
           'Save your favorite locations, read interesting facts – and your own Hard Road Story will become part of the Indiana legend!',
         btn: 'Start',
-        img: require('../assets/onb3.png'),
       },
     ],
     []
   );
 
-  const imgOpacity = useRef(new Animated.Value(0)).current;
-  const imgTranslateY = useRef(new Animated.Value(-24)).current;
-  const imgScale = useRef(new Animated.Value(0.94)).current;
-  const floatY = useRef(new Animated.Value(0)).current;
-
   const cardOpacity = useRef(new Animated.Value(0)).current;
   const cardTranslateY = useRef(new Animated.Value(24)).current;
-
   const btnScale = useRef(new Animated.Value(0.92)).current;
   const progress = useRef(new Animated.Value(1 / slides.length)).current;
 
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(floatY, { toValue: -4, duration: 1500, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
-        Animated.timing(floatY, { toValue: 0,  duration: 1500, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
-      ])
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [floatY]);
-
   const animateIn = () => {
-    imgOpacity.setValue(0);
-    imgTranslateY.setValue(-24);
-    imgScale.setValue(0.94);
     cardOpacity.setValue(0);
     cardTranslateY.setValue(24);
     btnScale.setValue(0.92);
-
     Animated.parallel([
-      Animated.timing(imgOpacity,   { toValue: 1, duration: 420, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(imgTranslateY,{ toValue: 0, duration: 420, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(imgScale,     { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(cardOpacity,  { toValue: 1, duration: 380, delay: 90, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(cardTranslateY,{toValue: 0, duration: 380, delay: 90, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(cardOpacity,  { toValue: 1, duration: 380, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(cardTranslateY,{toValue: 0, duration: 380, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
       Animated.spring(btnScale,     { toValue: 1, friction: 6, tension: 110, useNativeDriver: true }),
     ]).start();
   };
 
   const animateOut = (onEnd: () => void) => {
     Animated.parallel([
-      Animated.timing(imgOpacity,   { toValue: 0, duration: 220, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(cardOpacity,  { toValue: 0, duration: 200, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(cardTranslateY,{toValue: 10, duration: 200, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(imgTranslateY,{ toValue: -10, duration: 200, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(cardOpacity,   { toValue: 0, duration: 200, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(cardTranslateY,{ toValue: 10, duration: 200, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
     ]).start(({ finished }) => finished && onEnd());
   };
 
@@ -133,26 +103,10 @@ export default function OnboardingScreen({ navigation }: Props) {
 
   const renderItem = ({ item, index: itemIndex }: { item: (typeof slides)[number]; index: number }) => {
     const isActive = itemIndex === index;
-    const imgW = Math.min(SCREEN_W * 0.9, 420);
-    const imgH = Math.min(SCREEN_H * 0.52, 460);
 
     return (
-      <View style={{ width: SCREEN_W, alignItems: 'center' }}>
-        <Animated.View
-          style={{
-            width: SCREEN_W,
-            alignItems: 'center',
-            marginTop: Math.max(16, SCREEN_H * 0.05) + IMG_TOP_EXTRA,
-            opacity: isActive ? imgOpacity : 0,
-            transform: [
-              { translateY: isActive ? Animated.add(imgTranslateY, floatY) : new Animated.Value(0) },
-              { scale: isActive ? imgScale : 1 },
-            ],
-          }}
-        >
-          <Image source={item.img} resizeMode="contain" style={{ width: imgW, height: imgH }} />
-        </Animated.View>
-
+      <View style={{ width: SCREEN_W, flex: 1, alignItems: 'center', justifyContent: 'flex-end' }}>
+     
         <Animated.View
           style={{
             width: SCREEN_W - 20,
@@ -161,16 +115,22 @@ export default function OnboardingScreen({ navigation }: Props) {
             borderWidth: 1,
             borderColor: CARD_STROKE,
             padding: 22,
-            marginTop: -40,
-            marginBottom: Math.max(40, SCREEN_H * 0.04),
+  
+            marginBottom: Math.max(40, SCREEN_H * 0.04), 
             opacity: isActive ? cardOpacity : 0,
             transform: [{ translateY: isActive ? cardTranslateY : 0 }],
           }}
         >
-          <Text style={{ color: TEXT, fontSize: 28, fontWeight: '800', marginBottom: 10 }}>{item.title}</Text>
-          <Text style={{ color: SUBTLE, fontSize: 16, lineHeight: 22 }}>{item.desc}</Text>
+          <Text style={{ color: TEXT, fontSize: 28, fontWeight: '800', marginBottom: 10 }}>
+            {item.title}
+          </Text>
+
+          <Text style={{ color: SUBTLE, fontSize: 16, lineHeight: 22 }}>
+            {item.desc}
+          </Text>
 
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 18 }}>
+          
             <View
               style={{
                 height: 6,
@@ -191,6 +151,7 @@ export default function OnboardingScreen({ navigation }: Props) {
               />
             </View>
 
+       
             <Animated.View style={{ transform: [{ scale: isActive ? btnScale : 1 }] }}>
               <TouchableOpacity
                 onPress={goNext}
@@ -218,7 +179,11 @@ export default function OnboardingScreen({ navigation }: Props) {
   };
 
   return (
-    <ImageBackground source={require('../assets/background.png')} resizeMode="cover" style={{ flex: 1, backgroundColor: BG }}>
+    <ImageBackground
+      source={require('../assets/background.png')}
+      resizeMode="cover"
+      style={{ flex: 1, backgroundColor: BG }}
+    >
       <FlatList
         ref={listRef}
         data={slides}
@@ -226,7 +191,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         renderItem={renderItem}
         horizontal
         pagingEnabled
-        scrollEnabled={false} 
+        scrollEnabled={false}
         showsHorizontalScrollIndicator={false}
         bounces={false}
         extraData={index}

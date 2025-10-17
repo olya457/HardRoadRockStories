@@ -30,6 +30,7 @@ export default function SavedScreen() {
   const places = useMemo(() => ids.map((id) => PLACE_MAP[id]).filter(Boolean), [ids]);
 
   const fade = useRef(new Animated.Value(0)).current;
+
   useEffect(() => {
     Animated.timing(fade, {
       toValue: 1,
@@ -89,9 +90,20 @@ export default function SavedScreen() {
               justifyContent: 'center',
             }}
           >
-            <Text style={{ color: SUBTLE, marginBottom: 12 }}>No saved places</Text>
+            <Text
+              style={{
+                color: SUBTLE,
+                marginBottom: 24,
+                fontSize: 22,
+                fontWeight: '800',
+                textAlign: 'center',
+              }}
+            >
+              No saved places
+            </Text>
+
             <Image
-              source={require('../assets/planet.png')} 
+              source={require('../assets/planet.png')}
               resizeMode="contain"
               style={{ width: 220, height: 220, opacity: 0.95 }}
             />

@@ -1,4 +1,4 @@
-package com.travelwithleprechaun
+package com.leprechaunland
 
 import android.app.Application
 import com.facebook.react.PackageList

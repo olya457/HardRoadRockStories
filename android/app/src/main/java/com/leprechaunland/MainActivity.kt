@@ -1,4 +1,4 @@
-package com.travelwithleprechaun
+package com.leprechaunland
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
