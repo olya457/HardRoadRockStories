@@ -1,4 +1,4 @@
-package com.hard.road.rock.stories
+package com.travelwithleprechaun
 
 import android.app.Application
 import com.facebook.react.PackageList

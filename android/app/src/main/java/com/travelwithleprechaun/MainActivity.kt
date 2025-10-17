@@ -1,4 +1,4 @@
-package com.hard.road.rock.stories
+package com.travelwithleprechaun
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

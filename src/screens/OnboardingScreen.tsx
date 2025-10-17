@@ -23,6 +23,7 @@ const CARD_STROKE = 'rgba(255, 200, 130, 0.35)';
 const BTN = '#EE9319';
 
 const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
+const IMG_TOP_EXTRA = 30;
 
 export default function OnboardingScreen({ navigation }: Props) {
   const listRef = useRef<FlatList>(null);
@@ -61,17 +62,20 @@ export default function OnboardingScreen({ navigation }: Props) {
   const imgOpacity = useRef(new Animated.Value(0)).current;
   const imgTranslateY = useRef(new Animated.Value(-24)).current;
   const imgScale = useRef(new Animated.Value(0.94)).current;
-  const floatY = useRef(new Animated.Value(0)).current; 
+  const floatY = useRef(new Animated.Value(0)).current;
+
   const cardOpacity = useRef(new Animated.Value(0)).current;
   const cardTranslateY = useRef(new Animated.Value(24)).current;
+
   const btnScale = useRef(new Animated.Value(0.92)).current;
   const progress = useRef(new Animated.Value(1 / slides.length)).current;
+
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(floatY, { toValue: -4, duration: 1500, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
         Animated.timing(floatY, { toValue: 0,  duration: 1500, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
-      ]),
+      ])
     );
     loop.start();
     return () => loop.stop();
@@ -119,8 +123,7 @@ export default function OnboardingScreen({ navigation }: Props) {
           easing: Easing.out(Easing.cubic),
           useNativeDriver: false,
         }).start();
-
-        listRef.current?.scrollToIndex({ index: next, animated: false }); 
+        listRef.current?.scrollToIndex({ index: next, animated: false });
         requestAnimationFrame(animateIn);
       });
     } else {
@@ -130,7 +133,6 @@ export default function OnboardingScreen({ navigation }: Props) {
 
   const renderItem = ({ item, index: itemIndex }: { item: (typeof slides)[number]; index: number }) => {
     const isActive = itemIndex === index;
-
     const imgW = Math.min(SCREEN_W * 0.9, 420);
     const imgH = Math.min(SCREEN_H * 0.52, 460);
 
@@ -140,7 +142,7 @@ export default function OnboardingScreen({ navigation }: Props) {
           style={{
             width: SCREEN_W,
             alignItems: 'center',
-            marginTop: Math.max(16, SCREEN_H * 0.05),
+            marginTop: Math.max(16, SCREEN_H * 0.05) + IMG_TOP_EXTRA,
             opacity: isActive ? imgOpacity : 0,
             transform: [
               { translateY: isActive ? Animated.add(imgTranslateY, floatY) : new Animated.Value(0) },
@@ -159,7 +161,7 @@ export default function OnboardingScreen({ navigation }: Props) {
             borderWidth: 1,
             borderColor: CARD_STROKE,
             padding: 22,
-            marginTop: 8,
+            marginTop: -40,
             marginBottom: Math.max(40, SCREEN_H * 0.04),
             opacity: isActive ? cardOpacity : 0,
             transform: [{ translateY: isActive ? cardTranslateY : 0 }],
@@ -169,7 +171,6 @@ export default function OnboardingScreen({ navigation }: Props) {
           <Text style={{ color: SUBTLE, fontSize: 16, lineHeight: 22 }}>{item.desc}</Text>
 
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 18 }}>
-  
             <View
               style={{
                 height: 6,
@@ -182,10 +183,7 @@ export default function OnboardingScreen({ navigation }: Props) {
             >
               <Animated.View
                 style={{
-                  width: progress.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: ['0%', '100%'],
-                  }),
+                  width: progress.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }),
                   height: '100%',
                   backgroundColor: '#FFFFFF',
                   opacity: 0.9,
@@ -220,11 +218,7 @@ export default function OnboardingScreen({ navigation }: Props) {
   };
 
   return (
-    <ImageBackground
-      source={require('../assets/background.png')}
-      resizeMode="cover"
-      style={{ flex: 1, backgroundColor: BG }}
-    >
+    <ImageBackground source={require('../assets/background.png')} resizeMode="cover" style={{ flex: 1, backgroundColor: BG }}>
       <FlatList
         ref={listRef}
         data={slides}
@@ -232,7 +226,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         renderItem={renderItem}
         horizontal
         pagingEnabled
-        scrollEnabled={false}       
+        scrollEnabled={false} 
         showsHorizontalScrollIndicator={false}
         bounces={false}
         extraData={index}

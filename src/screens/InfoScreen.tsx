@@ -62,7 +62,8 @@ export default function InfoScreen() {
   const onShare = async () => {
     await Share.share({
       title: 'Hard Road Rock Stories',
-      message: 'Hard Road Rock Stories — explore places, facts and maps of Northern Indiana. Download and play your own road story!',
+      message:
+        'Hard Road Rock Stories — explore places, facts and maps of Northern Indiana. Download and play your own road story!',
     });
   };
 
@@ -70,7 +71,7 @@ export default function InfoScreen() {
   const headerScale = intro.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] });
   const headerGlow = glow.interpolate({ inputRange: [0, 1], outputRange: [0, 1] });
 
-  const leftX = left.interpolate({ inputRange: [0, 1], outputRange: [-120, -88] });
+  const leftX = left.interpolate({ inputRange: [0, 1], outputRange: [-120, -73] });
   const leftY = left.interpolate({ inputRange: [0, 1], outputRange: [28, 0] });
   const leftS = left.interpolate({ inputRange: [0, 1], outputRange: [0.86, 1] });
 
@@ -83,8 +84,15 @@ export default function InfoScreen() {
   const cardO = card.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] });
 
   return (
-    <ImageBackground source={require('../assets/background.png')} resizeMode="cover" style={{ flex: 1, backgroundColor: BG }}>
-      <ScrollView contentContainerStyle={{ paddingTop: 20, paddingHorizontal: 16, paddingBottom: 72 }} showsVerticalScrollIndicator={false}>
+    <ImageBackground
+      source={require('../assets/background.png')}
+      resizeMode="cover"
+      style={{ flex: 1, backgroundColor: BG }}
+    >
+      <ScrollView
+        contentContainerStyle={{ paddingTop: 20, paddingHorizontal: 16, paddingBottom: 72 }}
+        showsVerticalScrollIndicator={false}
+      >
         <Animated.View style={{ transform: [{ translateY: headerY }, { scale: headerScale }], opacity: intro }}>
           <Animated.View
             style={{
@@ -114,17 +122,7 @@ export default function InfoScreen() {
         </Animated.View>
 
         <Animated.View style={{ alignItems: 'center', marginTop: 40 }}>
-          <Animated.Image
-            source={require('../assets/onb1.png')}
-            resizeMode="contain"
-            style={{
-              width: 440,
-              height: 320,
-              position: 'relative',
-              bottom: -40,
-              transform: [{ translateX: leftX }, { translateY: leftY }, { scale: leftS }],
-            }}
-          />
+        
           <Animated.Image
             source={require('../assets/image3.png')}
             resizeMode="cover"
@@ -135,7 +133,21 @@ export default function InfoScreen() {
               right: -6,
               bottom: -32,
               borderRadius: 30,
+              zIndex: 1,
               transform: [{ rotateZ: rightRot }, { scale: rightS }, { translateY: rightY }],
+            }}
+          />
+         
+          <Animated.Image
+            source={require('../assets/onb1.png')}
+            resizeMode="contain"
+            style={{
+              width: 440,
+              height: 320,
+              position: 'relative',
+              bottom: -40,
+              zIndex: 2,
+              transform: [{ translateX: leftX }, { translateY: leftY }, { scale: leftS }],
             }}
           />
         </Animated.View>
@@ -168,7 +180,13 @@ export default function InfoScreen() {
               Hard Road Rock Stories is your journey through Northern Indiana in rock and roll style. Explore locations, read facts, find atmospheric places and save your favorite spots on the map. All this – the glow of neon, the sound of guitars and the mood of freedom.
             </Text>
             <TouchableOpacity
-              onPress={onShare}
+              onPress={async () =>
+                Share.share({
+                  title: 'Hard Road Rock Stories',
+                  message:
+                    'Hard Road Rock Stories — explore places, facts and maps of Northern Indiana. Download and play your own road story!',
+                })
+              }
               activeOpacity={0.9}
               style={{
                 alignSelf: 'flex-start',
